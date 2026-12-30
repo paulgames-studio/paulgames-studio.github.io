@@ -3,8 +3,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d10">
-<meta name="description" content="Spiele THE FORGOTTEN auf Roblox oder bewirb dich für den Betatest bei Paul Games. Acht Maps und acht Kreaturen. Ab 16 Jahren.">
-<title>THE FORGOTTEN · Betatest | Paul Games</title>
+<meta name="description" content="Werde Tester, Admin oder Content Creator für THE FORGOTTEN (BETA) bei Paul Games. Bewerbe dich per E-Mail. Ab 16 Jahren.">
+<title>THE FORGOTTEN · Team beitreten | Paul Games</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f1f6f7;background:radial-gradient(ellipse at 18% 40%,#14242a,transparent 58%),#080d10;font:16px/1.48 Arial,sans-serif}
 main,nav,footer{width:min(1040px,93%);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}nav,footer{padding:22px 0}
@@ -18,57 +18,89 @@ section{padding:36px}label{display:block;font-weight:bold;font-size:15px;margin-
 .row>*{flex:1;min-width:0}.check{display:flex;align-items:center;gap:10px;font-weight:400;margin-bottom:16px}.check input{width:20px;height:20px;margin:0;accent-color:#90e6df}small,.hint,details{font-size:14px;color:#acbec8;font-weight:400}.hint,details{margin-top:12px}summary{cursor:pointer;color:#a0e2e2}details a{overflow-wrap:anywhere}#copy{background:transparent;color:#9ce7de;border:1px solid #417071;margin-top:10px}#msg{color:#94e5db;font-size:15px;margin-top:10px}footer{color:#96aab4;font-size:11px}
 :focus-visible{outline:3px solid #a2e8e8;outline-offset:3px}
 @media(max-width:940px){main{grid-template-columns:100%}main,nav,footer{width:min(540px,94%)}nav{padding:15px 0}header{min-height:460px;background-position:center 43%;padding:22px;}section{padding:26px 20px}h1{font-size:clamp(36px,11vw,57px)}.row{display:block}footer{letter-spacing:.6px}}
+
+.roles{list-style:none;padding:0;display:grid;gap:8px;margin:17px 0 22px}.roles li{padding:12px 14px;border:1px solid #354c55;background:#0a1116;border-radius:8px;color:#bfccd1;font-size:14px;line-height:1.5}.roles strong{color:#8ce5dc}
+section h3{font-size:22px;letter-spacing:-.035em;margin:23px 0 0}.row{align-items:flex-start}
+#roleHint{margin-top:7px}select:disabled{opacity:.55}.hint a{text-decoration:underline;text-underline-offset:3px}
+@media(min-width:941px){header{position:sticky;top:15px;align-self:start;min-height:670px}main{overflow:clip;align-items:start}}
 </style>
 <nav><a href="/">PAUL GAMES</a><b>ROBLOX · 16+</b></nav>
 <main><header>
-<div class="over">Survival Horror &nbsp; / &nbsp; Beta 3.1</div>
+<div class="over">Survival Horror &nbsp; / &nbsp; BETA</div>
 <h1><span>THE</span>FORGOTTEN</h1>
-<p>Acht Orte. Acht Kreaturen. Findest du den Ausweg? Spiel allein oder flieh mit deinem Team.</p>
+<p>Zehn verlassene Orte. Eine vergessene Geschichte. Spiele allein oder mit bis zu zehn Spielern.</p>
 <a class="button" href="https://www.roblox.com/games/14793791760" target="_blank" rel="noopener">Auf Roblox spielen ↗</a>
 </header>
-<section>
+<section id="bewerbung" aria-labelledby="teamTitle">
 <div class="over">Paul Games sucht Verstärkung</div>
-<h2>Werde Betatester</h2>
-<p>Wo kommst du nicht weiter? Wann ruckelt das Spiel? Hilf uns, die nächste Version zu verbessern. Wir wählen die Tester selbst aus und melden uns bei einer Zusage per E-Mail.</p>
+<h2 id="teamTitle">Werde Teil unseres Teams</h2>
+<p>Mein Team und ich suchen Verstärkung für THE FORGOTTEN (BETA). Du möchtest uns helfen, das Spiel besser zu machen, die Community zu unterstützen oder kreative Inhalte zu erstellen? Dann bewirb dich bei Paul Games und werde Teil unseres Projekts.</p>
+<ul class="roles"><li><strong>Tester</strong> – Probiere Spielmechaniken, Maps und Kreaturen aus, finde Bugs und gib uns ehrliches Feedback.</li>
+<li><strong>Admin</strong> – Hilf Spielern, achte auf faire Regeln und melde Probleme zuverlässig an unser Team.</li>
+<li><strong>Content Creator</strong> – Zeige das Spiel in Videos, Streams oder Clips und bring deine kreativen Ideen ein.</li></ul>
+<h3>Deine Bewerbung</h3>
 <form id="apply">
-<label>Dein Roblox Benutzername
-<input id="player" required autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" title="3 bis 20 Buchstaben, Ziffern oder Unterstriche" placeholder="Spielername ohne @"></label>
-<div class="row"><label>Dein Gerät
-<select id="device" required><option value="">Auswählen</option><option>Handy</option><option>Tablet</option><option>PC</option><option>Konsole</option></select></label>
-<label>Was möchtest du testen?
-<select id="area" required><option value="">Auswählen</option><option>Steuerung</option><option>Maps und Rätsel</option><option>Kreaturen</option><option>Koop</option><option>Leistung und Fehler</option></select></label></div>
-<label>Deine Idee <small>(optional)</small>
-<textarea rows="2" maxlength="180" id="note" placeholder="Was möchtest du genauer ausprobieren?"></textarea></label>
-<small>Bitte keine echten Namen, Passwörter oder privaten Infos eintragen.</small>
-<label class="check"><input type="checkbox" required>Ich bin mindestens 16 Jahre alt.</label>
+<label for="role">Für welche Rolle bewirbst du dich?</label>
+<select id="role" required><option value="">Rolle auswählen</option><option value="tester">Tester</option><option value="admin">Admin</option><option value="creator">Content Creator</option></select>
+<p class="hint" id="roleHint">Wähle die Rolle aus, die am besten zu dir passt.</p>
+<label for="player">Dein Roblox Benutzername</label>
+<input id="player" required autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" title="3 bis 20 Buchstaben, Ziffern oder Unterstriche" placeholder="Spielername ohne @">
+<div class="row"><div><label for="device">Dein Gerät</label>
+<select id="device" required><option value="">Auswählen</option><option>Handy</option><option>Tablet</option><option>PC</option><option>Konsole</option><option>Samsung DeX</option></select></div>
+<div><label for="area">Dein Schwerpunkt</label>
+<select id="area" required disabled><option value="">Zuerst Rolle auswählen</option></select></div></div>
+<label for="note">Warum möchtest du mitmachen? <small>(optional)</small></label>
+<textarea rows="3" maxlength="400" id="note" placeholder="Erzähl uns kurz von deinen Ideen oder Erfahrungen."></textarea>
+<small>Bitte keine echten Namen, Passwörter, Kontaktdaten oder andere private Infos eintragen.</small>
+<label class="check" for="age"><input id="age" type="checkbox" required>Ich bin mindestens 16 Jahre alt.</label>
 <button type="submit">Bewerbung in Mail App öffnen →</button>
-<p class="hint">Dein Antrag bleibt bis zum Versand bei dir. Prüfe den Entwurf und tippe in der Mail App auf „Senden“. Paul Games erhält dann deine Angaben und deine Absenderadresse. Eine Bewerbung garantiert keinen Testplatz.</p>
+<p class="hint">Dein Antrag bleibt bis zum Versand bei dir. Prüfe den Entwurf und tippe in der Mail App auf „Senden“. Paul Games erhält dann deine Angaben und deine Absenderadresse. Das Formular speichert oder veröffentlicht keine Bewerbungen. Wir prüfen die Anträge persönlich; eine Bewerbung garantiert keine Aufnahme oder Adminrechte.</p>
 <div id="msg" role="status"></div>
 <details id="fallback"><summary>Keine Mail App? Antrag kopieren</summary>
-<p class="hint">Schick den Text mit dem Betreff „Betatest THE FORGOTTEN“ an <a href="mailto:paulschneiderherolsberg@gmail.com">paulschneiderherolsberg@gmail.com</a></p>
+<p class="hint">Schick den Text mit dem Betreff „Bewerbung THE FORGOTTEN“ an <a href="mailto:paulschneiderherolsberg@gmail.com">Paul Games per E-Mail</a>.</p>
 <button type="button" id="copy">Antrag kopieren</button>
 <textarea id="draft" aria-label="Bewerbung zum Kopieren" rows="8" readonly hidden style="display:none"></textarea>
 <p role="status" id="copied"></p></details>
 </form>
-<noscript>Bitte aktiviere JavaScript oder schicke deinen Roblox Namen, Gerät und Testwunsch direkt an die Adresse unter „Keine Mail App?“</noscript>
+<noscript>Bitte aktiviere JavaScript oder schicke deine gewünschte Rolle, deinen Roblox Benutzernamen, Gerät, Schwerpunkt und die Bestätigung, dass du mindestens 16 Jahre alt bist, direkt an Paul Games über „Keine Mail App?“</noscript>
 </section></main>
-<footer><a href="/">← Paul Games</a><span>3D Vorschau · Version 3.1</span></footer>
+<footer><a href="/">← Paul Games</a><span>3D Vorschau · THE FORGOTTEN (BETA)</span></footer>
 <script>
+'use strict';
 const el=id=>document.getElementById(id),form=el('apply');
-function body(){
-return ['Hallo Paul Games,','','ich möchte mich für den Betatest von THE FORGOTTEN bewerben.','Mein Roblox Name ist '+el('player').value,'Ich teste '+({'Handy':'auf dem Handy','PC':'am PC','Konsole':'auf der Konsole','Tablet':'auf dem Tablet'})[el('device').value]+'.','Mein Testschwerpunkt ist „'+el('area').value+'“.',el('note').value.trim(),'Ich bin mindestens 16 Jahre alt.','','Viele Grüße','@'+el('player').value].join('\r\n')
+const roles={
+ tester:{name:'Tester',hint:'Teste neue Funktionen und hilf uns, Fehler zu finden.',areas:['Steuerung','Maps und Rätsel','Kreaturen','Multiplayer','Leistung und Fehler']},
+ admin:{name:'Admin',hint:'Unterstütze Spieler und kümmere dich um ein faires Miteinander.',areas:['Spieler unterstützen','Regeln und Moderation','Fehlermeldungen','Community und Events']},
+ creator:{name:'Content Creator',hint:'Zeige THE FORGOTTEN mit deinen eigenen kreativen Inhalten.',areas:['Kurze Videos und Edits','Gameplay-Videos','Livestreams','Tutorials und Guides','Bilder und Ankündigungen']}
+};
+function chooseRole(){
+ const role=roles[el('role').value],area=el('area');
+ area.replaceChildren(new Option(role?'Schwerpunkt auswählen':'Zuerst Rolle auswählen',''));
+ area.disabled=!role;
+ if(role)role.areas.forEach(a=>area.add(new Option(a,a)));
+ el('roleHint').textContent=role?role.hint:'Wähle die Rolle aus, die am besten zu dir passt.';
 }
+const requested=new URLSearchParams(location.search).get('rolle');
+if(Object.prototype.hasOwnProperty.call(roles,requested))el('role').value=requested;
+chooseRole();
+el('role').addEventListener('change',chooseRole);
+function subject(){return 'Bewerbung THE FORGOTTEN – '+roles[el('role').value].name}
+function body(){
+ const role=roles[el('role').value],note=el('note').value.trim(),player=el('player').value.trim();
+ return ['Hallo Paul Games,','','ich möchte mich für euer Team bewerben.','Gewünschte Rolle: '+role.name,'Roblox Benutzername: @'+player,'Gerät: '+el('device').value,'Schwerpunkt: '+el('area').value,...(note?['Motivation / Erfahrung: '+note]:[]),'Ich bin mindestens 16 Jahre alt.','','Viele Grüße','@'+player].join('\r\n')
+}
+function valid(){return form.reportValidity()&&Object.prototype.hasOwnProperty.call(roles,el('role').value)&&roles[el('role').value].areas.includes(el('area').value)}
 form.addEventListener('submit',e=>{
-e.preventDefault();
-el('msg').textContent='Noch nichts verschickt. Öffnet sich kein Entwurf? Kopiere unten deinen Antrag.';
-location.href='mailto:paulschneiderherolsberg@gmail.com?subject='+encodeURIComponent('Betatest THE FORGOTTEN')+'&body='+encodeURIComponent(body());
+ e.preventDefault();if(!valid())return;
+ el('msg').textContent='Noch nichts verschickt. Öffnet sich kein Entwurf? Kopiere unten deinen Antrag.';
+ location.href='mailto:paulschneiderherolsberg@gmail.com?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(body());
 });
 el('copy').onclick=async()=>{
-if(!form.reportValidity())return;
-const d=el('draft');d.hidden=false;d.style.display='block';d.value=body();
-try{await navigator.clipboard.writeText(d.value);el('copied').textContent='Kopiert. Jetzt in eine E-Mail einfügen und absenden.'}
-catch{d.focus();d.select();el('copied').textContent='Bitte den markierten Text kopieren.'}
+ if(!valid())return;
+ const d=el('draft');d.hidden=false;d.style.display='block';d.value='Betreff: '+subject()+'\r\n\r\n'+body();
+ try{await navigator.clipboard.writeText(d.value);el('copied').textContent='Kopiert. Jetzt in eine E-Mail einfügen und absenden.'}
+ catch{d.focus();d.select();el('copied').textContent='Bitte den markierten Text kopieren.'}
 };
-form.oninput=()=>{el('draft').style.display='none';el('msg').textContent=el('copied').textContent=''};
+form.oninput=()=>{el('draft').hidden=true;el('draft').style.display='none';el('msg').textContent=el('copied').textContent=''};
 </script>
 </html>
